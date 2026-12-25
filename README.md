@@ -47,7 +47,7 @@ stays on the device that recorded it.
   measured AI performance.
 - **Local event history** in SQLite with CSV export and automatic deletion after 30 days.
 - **Browser version** that runs the same gesture model with no installation.
-- **162 automated tests**: 157 for the Python app and 5 for the browser rules.
+- **168 automated tests**: 162 for the Python app and 6 for the browser rules.
 
 SMS and phone calls are simulated. This version cannot contact anyone.
 
@@ -115,7 +115,8 @@ flowchart TB
     subgraph local["Python app, on your computer"]
         cam["Webcam"] --> hands["MediaPipe<br>hand landmarks"]
         hands --> crop["Square crop<br>with landmarks drawn"]
-        crop --> model["TFLite gesture model<br>Keras fallback"]
+        crop --> shape["Pose check<br>V signs ignored"]
+        shape --> model["TFLite gesture model<br>Keras fallback"]
         model --> filter["Stability filter<br>5 agreeing frames, 80%"]
         cam --> face["Face recognition<br>separate process, optional"]
         filter --> rules["Event rules<br>3 s hold, 5 s cooldown"]
@@ -127,7 +128,7 @@ flowchart TB
     end
     subgraph web["Browser demo, on the visitor's device"]
         wcam["Camera or test photo"] --> whands["MediaPipe<br>WebAssembly"]
-        whands --> wmodel["Same TFLite model<br>LiteRT.js"]
+        whands --> wmodel["Same pose check and<br>TFLite model, LiteRT.js"]
         wmodel --> wrules["Same filter and rules<br>in JavaScript"]
         wrules --> wdash["Dashboard<br>memory only"]
     end
@@ -168,11 +169,13 @@ that video never has to be uploaded.
    on a white square, exactly like the training images.
 3. **Classify.** A network trained with Google Teachable Machine scores five classes:
    Help, Call, Danger, ThumbsUp and ThumbsDown.
-4. **Stabilise.** Five frames in a row must agree, with an average confidence of at least
+4. **Reject other poses.** A V sign or a pointing finger (index finger straight, ring and
+   little finger folded) is ignored, because no gesture has that shape.
+5. **Stabilise.** Five frames in a row must agree, with an average confidence of at least
    80%. Two hands showing different gestures are rejected.
-5. **Hold.** The gesture must continue for three seconds. The same gesture then has a
+6. **Hold.** The gesture must continue for three seconds. The same gesture then has a
    five second cooldown.
-6. **Check the owner.** SafeHouse mode changes only if two recent face results show the
+7. **Check the owner.** SafeHouse mode changes only if two recent face results show the
    owner and nobody else.
 
 Details are in [docs/DETECTION.md](docs/DETECTION.md).
@@ -194,15 +197,14 @@ Measured on one Windows 11 laptop, CPU only, at 640x480 with a simulated 30 fps 
 event rules gave 20 correct events, 2 wrong and none missed, but those images were also
 used for training. See [docs/EVALUATION.md](docs/EVALUATION.md) for the method and its limits.
 
-**Browser and desktop agree** on the demo's four test photos. The V sign is a real mistake
-that both make:
+**Browser and desktop agree** on the demo's four test photos:
 
 | Test photo | Desktop | Browser |
 | --- | --- | --- |
 | Open palm | Help, 91% | Help, 85% |
 | Thumb up | Thumbs up, 100% | Thumbs up, 100% |
 | Thumb down | Thumbs down, 96% | Thumbs down, 83% |
-| V sign | Thumbs up, 97% (wrong) | Thumbs up, 99% (wrong) |
+| V sign | Ignored | Ignored |
 
 On the same laptop the browser needed about 75 to 100 ms per frame.
 
@@ -265,8 +267,9 @@ Read [SECURITY.md](SECURITY.md) for details.
 
 ## Limitations and next steps
 
-- **No "no gesture" class.** The model always picks one of five, so other poses, such as a
-  V sign, can cause false alerts. The next version needs a sixth class.
+- **No "no gesture" class.** The model always picks one of five. V signs and pointing are
+  filtered out by finger position, but other poses can still cause false alerts. The next
+  version needs a sixth class.
 - **Narrow training data.** Images come from a few short sessions. More people, rooms and
   lighting are needed, with a separate test set.
 - **Faces can be fooled.** A photo of the owner may be accepted. Liveness detection or a

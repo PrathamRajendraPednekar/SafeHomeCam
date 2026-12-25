@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EventEngine, GestureFilter, UNKNOWN, combine } from '../src/rules.js';
+import { EventEngine, GestureFilter, UNKNOWN, combine, isOtherPose } from '../src/rules.js';
+
+// Upright right hand: a straight finger reaches up, a folded one curls back to the palm.
+function pose(...straight) {
+  const points = [[50, 100], [35, 90], [28, 78], [25, 68], [23, 60]];
+  for (const [name, x] of [['index', 38], ['middle', 48], ['ring', 58], ['little', 68]])
+    for (const y of straight.includes(name) ? [55, 35, 22, 10] : [55, 42, 55, 64]) points.push([x, y]);
+  return points;
+}
 
 const LABELS = ['Call', 'Danger', 'Help', 'ThumbsDown', 'ThumbsUp'];
 function rig() {
@@ -52,4 +60,13 @@ test('the filter needs five confident, agreeing frames', () => {
 test('two hands with different confident gestures are ambiguous', () => {
   assert.deepEqual(combine([[0.9, 0.1], [0.1, 0.9]], 0.8), [null, true]);
   assert.deepEqual(combine([], 0.8), [null, false]);
+});
+test('a V sign and pointing are no gesture, at any rotation', () => {
+  const turn = (points) => points.map(([x, y]) => [-2 * y, 2 * x]);
+  for (const other of [pose('index', 'middle'), pose('index')]) {
+    assert.equal(isOtherPose(other), true);
+    assert.equal(isOtherPose(turn(other)), true);
+  }
+  for (const real of [pose(), pose('little'), pose('index', 'middle', 'ring', 'little')])
+    assert.equal(isOtherPose(real), false);
 });

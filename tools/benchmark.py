@@ -95,14 +95,13 @@ def run_loop(detector, frame):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--image", type=Path, default=ROOT / "Images" / "Thumpus.png")
+    parser.add_argument("--image", type=Path, default=ROOT / "tests" / "assets" / "benchmark.jpg")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     image = cv2.imread(str(args.image))
     if image is None:
         sys.exit("Could not read the image.")
-    # The screenshots in Images/ show the camera view in their left half.
-    frame = cv2.resize(image[:, :image.shape[1] // 2], (640, 480))
+    frame = cv2.resize(image, (640, 480))
 
     config = load_config({})
     detector = GestureDetector(config.model_path, config.labels_path)

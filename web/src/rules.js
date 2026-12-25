@@ -37,6 +37,16 @@ export function combine(predictions, threshold) {
   return [sure[0].map((_, i) => sure.reduce((sum, p) => sum + p[i], 0) / sure.length), false];
 }
 
+// Port of detection.is_other_pose: a V sign or a pointing finger is none of the gestures.
+export function isOtherPose(points) {
+  const distance = (a, b) => Math.hypot(points[a][0] - points[b][0], points[a][1] - points[b][1]);
+  const palm = Math.max(distance(0, 9), distance(5, 17), 1e-6);
+  const finger = (knuckle) => [distance(0, knuckle + 3) / Math.max(distance(0, knuckle + 1), 1e-6),
+    distance(knuckle, knuckle + 3) / palm];
+  const [reach, length] = finger(5);
+  return reach > 1.2 && length > 0.6 && [finger(13), finger(17)].every(([r, l]) => r < 1 && l < 0.5);
+}
+
 export class EventEngine {
   static GESTURE_GAP = 0.8;
   static MIN_FRAMES = 5;

@@ -4,7 +4,7 @@
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 import { Tensor, loadAndCompile, loadLiteRt } from '@litertjs/core';
 import labelsText from '../../Model/labels.txt';
-import { combine } from './rules.js';
+import { combine, isOtherPose } from './rules.js';
 
 export const WIDTH = 640, HEIGHT = 480;
 export const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10],
@@ -102,7 +102,10 @@ export async function createDetector() {
       });
       landmarks.forEach((points, i) => draw(points, boxes[i]));
       const predictions = [];
-      for (const box of boxes) { const p = await classify(box); if (p) predictions.push(p); }
+      for (const [i, box] of boxes.entries()) {
+        const p = isOtherPose(landmarks[i]) ? null : await classify(box);
+        if (p) predictions.push(p);
+      }
       const [probabilities, ambiguous] = combine(predictions, THRESHOLD);
       return { probabilities, ambiguous, boxes, landmarks };
     },

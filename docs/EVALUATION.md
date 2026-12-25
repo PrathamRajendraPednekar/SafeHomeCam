@@ -49,10 +49,16 @@ false alarms. These are not real-world scores.
 - The missed event is recording 5, a tilted thumb, of which 31% of frames were accepted.
 
 **The default stays at 0.8.** A higher value rejects more wrong frames here, but
-this data cannot show how many live gestures it would lose. In the
-original screenshots in `Images/`, correct gestures scored as low as 0.38.
+this data cannot show how many live gestures it would lose. In
+earlier screenshots, correct gestures scored as low as 0.38.
+
+The replay starts from saved crops, so it does not include the later check that ignores V
+signs and pointing. See [DETECTION.md](DETECTION.md#v-signs-and-pointing).
 
 ## Speed
+
+These were measured before the test image was replaced by a public one
+(`tests/assets/benchmark.jpg`).
 
 One Windows 11 laptop, CPU only, simulated 30 fps camera, one run of 25 seconds.
 

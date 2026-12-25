@@ -12,7 +12,7 @@ const ICONS = { Help: 'front_hand', Call: 'call', Danger: 'warning', ThumbsUp: '
 const MASKS = { surroundings: ['Hide surroundings', 'Only the hand is sharp. Everything else is blurred away.'],
   landmarks: ['Hand outline only', 'No video at all, just the detected hand points.'], off: ['Full video', 'Nothing is hidden.'] };
 const PHOTOS = [['/samples/help.jpg', 'Open palm'], ['/samples/thumbs-up.jpg', 'Thumb up'],
-  ['/samples/thumbs-down.jpg', 'Thumb down'], ['/samples/v-sign.jpg', 'V sign, a known mistake']];
+  ['/samples/thumbs-down.jpg', 'Thumb down'], ['/samples/v-sign.jpg', 'V sign, not a gesture']];
 const PAGES = [['Monitor', 'command', 'Command center', 'home'], ['Monitor', 'live', 'Live monitor', 'videocam'],
   ['Monitor', 'history', 'Event history', 'history'], ['Insight', 'analytics', 'Analytics', 'bar_chart'],
   ['Insight', 'performance', 'AI performance', 'speed'], ['System', 'settings', 'Privacy and settings', 'shield_lock'],
@@ -96,7 +96,7 @@ const views = {
       ${ui.tab === 'simulate' ? `<div class="play">${LABELS.map((g) => button('play', name(g), ICONS[g], { value: g })).join('')}${button('play', 'Unknown person', 'person_alert')}</div>` : ''}
       <div class="flow" style="align-items:flex-end">${who}${real ? `<div class="f">Video privacy${seg('mask', Object.entries(MASKS).map(([k, [t]]) => [k, t]), live.mask, 'Video privacy')}</div>` : ''}</div>
       ${note({ camera: 'Video is processed in this browser tab and never uploaded. Hold one gesture for three seconds, about a metre away. The camera stops when you leave this page.',
-        photos: 'These photos go through the same model as the camera, held still like a real gesture. The V sign shows a real weakness: the model has no “no gesture” class, so it picks the nearest one. Photos: Google MediaPipe, Apache 2.0.',
+        photos: 'These photos go through the same model as the camera, held still like a real gesture. The V sign should be ignored, because it is not one of the five gestures. Photos: Google MediaPipe, Apache 2.0.',
         simulate: 'Invented gestures and confidence values, played through the real event rules. No model or camera is used.' }[ui.tab])}</div>
       <div class="col"><div id="reading">${reading()}</div>${panel(heading('Recent events', real ? 'This session' : 'Simulated') + `<div id="latest">${eventList(data[real ? 'session' : 'demo'].events.slice(0, 4))}</div>`)}</div></div>`;
   },
@@ -181,7 +181,7 @@ const views = {
   },
 };
 
-const limits = () => [['back_hand', 'No “no gesture” option', 'V signs and other poses can be mistaken for a gesture.'], ['group', 'Trained on few recordings', 'Other people, rooms and light are untested.'], ['face', 'A photo may fool face recognition', 'The Python app has no check that a face is live.'], ['warning', 'Not an emergency service', 'This is a student project. It cannot call anyone.']]
+const limits = () => [['back_hand', 'No “no gesture” option', 'V signs and pointing are filtered out, but other poses can be mistaken for a gesture.'], ['group', 'Trained on few recordings', 'Other people, rooms and light are untested.'], ['face', 'A photo may fool face recognition', 'The Python app has no check that a face is live.'], ['warning', 'Not an emergency service', 'This is a student project. It cannot call anyone.']]
   .map(([icon, title, text]) => `<div class="ev"><span class="ic">${ms(icon)}</span><div>${title}<small>${text}</small></div></div>`).join('');
 
 const filtered = () => current().events.filter((e) => (!ui.type || e.type === ui.type) && (!ui.review || e.review === ui.review)

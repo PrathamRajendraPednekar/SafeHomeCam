@@ -114,7 +114,7 @@ def unknowns():
         ui.html("<div>" + "".join(
             f'<div class="ev"><span class="ic">{ui.ms(icon)}</span><div>{title}<small>{text}</small>'
             "</div></div>" for icon, title, text in (
-                ("back_hand", "No “no gesture” option", "Fists and V signs can be mistaken for a gesture."),
+                ("back_hand", "No “no gesture” option", "Other hand poses can be mistaken for a gesture."),
                 ("group", "Trained on few recordings", "Other people, rooms and light are untested."),
                 ("face", "A photo may fool face recognition", "There is no check that a face is live."),
             )) + "</div>")

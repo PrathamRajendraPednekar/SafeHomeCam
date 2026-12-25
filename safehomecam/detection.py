@@ -130,6 +130,28 @@ def combine(predictions, threshold):
     return np.mean(confident, axis=0), False
 
 
+def is_other_pose(points):
+    """True for a V sign or a pointing finger: index straight, ring and little finger folded.
+
+    The model must always pick one of its five gestures and reads these as ThumbsUp. None of
+    the five has this shape. points: 21 (x, y) landmarks; works at any size and rotation.
+    """
+    points = np.asarray(points, float)
+
+    def distance(a, b):
+        return float(np.linalg.norm(points[a] - points[b]))
+
+    palm = max(distance(0, 9), distance(5, 17))
+
+    def finger(knuckle):  # (reach past the middle joint, length), both relative
+        return (distance(0, knuckle + 3) / max(distance(0, knuckle + 1), 1e-6),
+                distance(knuckle, knuckle + 3) / max(palm, 1e-6))
+
+    index, ring, little = finger(5), finger(13), finger(17)
+    return (index[0] > 1.2 and index[1] > 0.6
+            and all(reach < 1.0 and length < 0.5 for reach, length in (ring, little)))
+
+
 class GestureDetector:
     MAX_HANDS = 2  # a second hand must be seen to know the input is ambiguous
 
@@ -145,8 +167,9 @@ class GestureDetector:
         # The model was trained on crops with landmarks drawn, so draw on a copy.
         hands, drawn = self.hands.findHands(frame.copy(), flipType=False)
         boxes = tuple(tuple(hand["bbox"]) for hand in hands)
-        crops = [crop for crop in (square_crop(drawn, box) for box in boxes) if crop is not None]
+        landmarks = tuple(tuple((p[0], p[1]) for p in hand["lmList"]) for hand in hands)
+        crops = [crop for crop, points in zip((square_crop(drawn, box) for box in boxes), landmarks)
+                 if crop is not None and not is_other_pose(points)]
         probabilities, ambiguous = combine(
             [self.model.predict(crop) for crop in crops], self.threshold)
-        return Detection(probabilities, boxes, ambiguous, crops[0] if crops else None,
-                         tuple(tuple((p[0], p[1]) for p in hand["lmList"]) for hand in hands))
+        return Detection(probabilities, boxes, ambiguous, crops[0] if crops else None, landmarks)
