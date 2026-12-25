@@ -1,0 +1,2 @@
+# Optional and currently unused: the app has no way to send real messages yet.
+twilio==9.14.1

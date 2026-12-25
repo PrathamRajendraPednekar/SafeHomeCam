@@ -1,0 +1,15 @@
+{
+  "name": "safehomecam-web",
+  "private": true,
+  "type": "module",
+  "description": "Browser demo of SafeHomeCam. Everything runs on the visitor's device.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@litertjs/core": "2.6.0",
+    "@mediapipe/tasks-vision": "1.5.0",
+    "esbuild": "0.28.2"
+  }
+}

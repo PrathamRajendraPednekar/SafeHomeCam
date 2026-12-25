@@ -1,0 +1,4 @@
+# Install with --no-deps: these ask for "dlib", which needs a C++ build.
+# requirements.txt already provides it prebuilt as dlib-bin.
+face-recognition-models==0.3.0
+face_recognition==1.4.2

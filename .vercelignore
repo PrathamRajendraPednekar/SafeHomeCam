@@ -1,0 +1,18 @@
+# Allow-list: only what the browser demo needs is ever uploaded.
+/*
+!/vercel.json
+!/web
+!/Model
+!/dashboard
+!/docs
+/Model/*
+!/Model/keras_model.tflite
+!/Model/labels.txt
+/dashboard/*
+!/dashboard/theme.css
+!/dashboard/static
+/docs/*
+!/docs/results
+/web/node_modules
+/web/dist
+/web/.cache

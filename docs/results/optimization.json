@@ -1,0 +1,5 @@
+{
+  "note": "Phase 2 comparison, one run per version, simulated 30 fps camera, same laptop and image. Recorded in docs/DETECTION.md.",
+  "before": {"fps": 7.5, "longest_gap_ms": 373},
+  "after": {"fps": 23.1, "longest_gap_ms": 59}
+}

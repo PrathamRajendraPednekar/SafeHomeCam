@@ -1,3 +1,31 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Private or biometric data: keep local
+/Data/
+/Captured_Frames/
+/encodings.pkl
+*.pkl
+/gesture_log.csv
+*.db
+*.db-*
+/exports/
+
+# Reports and private notes may hold personal data
+/SECURITY-private.md
+*.docx
+*.pdf
+
+# Browser demo
+node_modules/
+/web/dist/
+/web/.cache/
+.vercel

@@ -1,0 +1,46 @@
+[server]
+address = "127.0.0.1"          # this computer only
+headless = true
+enableStaticServing = true
+fileWatcherType = "none"       # reloading modules could create a second camera worker
+
+[runner]
+postScriptGC = false           # a full collection after every refresh halves the detection speed
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "type"
+
+[theme]
+base = "dark"
+primaryColor = "#34CCDE"
+backgroundColor = "#0F1518"
+secondaryBackgroundColor = "#182025"
+textColor = "#E4ECEF"
+borderColor = "#28343B"
+linkColor = "#6FDCE9"
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+font = "Geist, 'Segoe UI', system-ui, sans-serif"
+headingFont = "Geist, 'Segoe UI', system-ui, sans-serif"
+codeFont = "'Geist Mono', Consolas, monospace"
+dataframeBorderColor = "#243037"
+dataframeHeaderBackgroundColor = "#151C20"
+
+[[theme.fontFaces]]
+family = "Geist"
+url = "app/static/Geist.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Geist Mono"
+url = "app/static/GeistMono.woff2"
+weight = "100 900"
+
+[theme.sidebar]
+backgroundColor = "#0B1012"
+borderColor = "#1D272C"

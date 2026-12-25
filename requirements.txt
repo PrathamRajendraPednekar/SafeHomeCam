@@ -1,9 +1,20 @@
+# Python 3.11. Install with:
+#   pip install -r requirements.txt
+#   pip install --no-deps -r requirements-face.txt
 numpy==1.26.4
-mediapipe==0.10.14
-tensorflow==2.15.0
+mediapipe==0.10.21
+tensorflow==2.15.1
 cvzone==1.6.1
-opencv-contrib-python==4.9.0.80
-playsound
-twilio
-face_recognition
-pyttsx3
+opencv-python==4.10.0.84
+opencv-contrib-python==4.10.0.84
+playsound3==3.3.2
+python-dotenv==1.2.4
+psutil==7.2.2
+streamlit==1.60.0
+starlette==1.0.0  # newer versions break this Streamlit's file serving
+plotly==7.3.0
+# Needed by face_recognition (see requirements-face.txt)
+dlib-bin==20.0.1.post1
+click==8.5.1
+pillow==12.3.0
+setuptools==80.9.0  # face-recognition-models needs pkg_resources

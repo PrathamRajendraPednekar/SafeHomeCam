@@ -1,0 +1,64 @@
+{
+  "computer": {
+    "system": "Windows",
+    "release": "10",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cores": 12,
+    "python": "3.11.9"
+  },
+  "input": {
+    "size": "640x480",
+    "hands": 1,
+    "faces": 1
+  },
+  "stages_ms": {
+    "hand_landmarks": {
+      "count": 40,
+      "mean": 30.99,
+      "median": 30.807,
+      "p95": 34.204
+    },
+    "model_keras": {
+      "count": 30,
+      "mean": 68.189,
+      "median": 67.825,
+      "p95": 73.81
+    },
+    "model_tflite": {
+      "count": 40,
+      "mean": 2.047,
+      "median": 1.758,
+      "p95": 2.942
+    },
+    "face_pass": {
+      "count": 8,
+      "mean": 351.646,
+      "median": 347.655,
+      "p95": 388.168
+    }
+  },
+  "loop": {
+    "simulated_camera_fps": 30,
+    "seconds": 25,
+    "events": 4,
+    "sessions": 1,
+    "fps_mean": 23.17,
+    "inference_mean_ms": 39.44,
+    "latest_inference_median_ms": 45.315,
+    "latest_inference_p95_ms": 53.41,
+    "cpu_percent_mean": 18.2,
+    "ram_mb_peak": 850.8,
+    "processing_latency_ms": {
+      "count": 4,
+      "mean": 62.347,
+      "median": 59.446,
+      "p95": 71.932
+    },
+    "confirmation_latency_ms": {
+      "count": 4,
+      "mean": 3239.896,
+      "median": 3230.261,
+      "p95": 3278.179
+    }
+  }
+}

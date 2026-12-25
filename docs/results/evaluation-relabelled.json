@@ -1,0 +1,300 @@
+{
+  "evidence": "TRAINING images for the gestures: not evidence of real-world accuracy",
+  "scope": "Starts from saved hand crops: camera, hand finding and faces are not tested",
+  "model": "tflite",
+  "relabelled": [
+    "Unknown/5=ThumbsUp",
+    "Unknown/6=ThumbsUp",
+    "Unknown/7=ThumbsUp"
+  ],
+  "real_world_accuracy": {
+    "value": null,
+    "reason": "No labelled live recordings exist"
+  },
+  "default_threshold": 0.8,
+  "other_recordings": [
+    {
+      "recording": "Unknown/1",
+      "frames": 68,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.0147,
+      "mostly_seen_as": "Call"
+    },
+    {
+      "recording": "Unknown/2",
+      "frames": 69,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.9275,
+      "mostly_seen_as": "Call"
+    },
+    {
+      "recording": "Unknown/3",
+      "frames": 60,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.15,
+      "mostly_seen_as": "Call"
+    },
+    {
+      "recording": "Unknown/4",
+      "frames": 3,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.0,
+      "mostly_seen_as": "Call"
+    },
+    {
+      "recording": "Unknown/5",
+      "frames": 179,
+      "counted_as": "ThumbsUp",
+      "accepted_at_default": 0.3128,
+      "mostly_seen_as": "ThumbsUp"
+    },
+    {
+      "recording": "Unknown/6",
+      "frames": 192,
+      "counted_as": "ThumbsUp",
+      "accepted_at_default": 1.0,
+      "mostly_seen_as": "ThumbsUp"
+    },
+    {
+      "recording": "Unknown/7",
+      "frames": 45,
+      "counted_as": "ThumbsUp",
+      "accepted_at_default": 1.0,
+      "mostly_seen_as": "ThumbsUp"
+    },
+    {
+      "recording": "Unknown/8",
+      "frames": 91,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.0879,
+      "mostly_seen_as": "Danger"
+    },
+    {
+      "recording": "Unknown/9",
+      "frames": 80,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.0,
+      "mostly_seen_as": "Danger"
+    },
+    {
+      "recording": "Unknown/10",
+      "frames": 205,
+      "counted_as": "Unknown",
+      "accepted_at_default": 0.039,
+      "mostly_seen_as": "Help"
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.5,
+      "frame_level": {
+        "true_positives": 3557,
+        "false_positives": 461,
+        "missed": 22,
+        "precision": 0.8853,
+        "recall": 0.9939,
+        "f1": 0.9364,
+        "other_frames": 576,
+        "other_accepted": 439,
+        "other_acceptance_rate": 0.7622
+      },
+      "event_level": {
+        "true_positives": 23,
+        "false_positives": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": []
+      }
+    },
+    {
+      "threshold": 0.6,
+      "frame_level": {
+        "true_positives": 3529,
+        "false_positives": 300,
+        "missed": 50,
+        "precision": 0.9217,
+        "recall": 0.986,
+        "f1": 0.9528,
+        "other_frames": 576,
+        "other_accepted": 293,
+        "other_acceptance_rate": 0.5087
+      },
+      "event_level": {
+        "true_positives": 23,
+        "false_positives": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": []
+      }
+    },
+    {
+      "threshold": 0.7,
+      "frame_level": {
+        "true_positives": 3497,
+        "false_positives": 182,
+        "missed": 82,
+        "precision": 0.9505,
+        "recall": 0.9771,
+        "f1": 0.9636,
+        "other_frames": 576,
+        "other_accepted": 179,
+        "other_acceptance_rate": 0.3108
+      },
+      "event_level": {
+        "true_positives": 23,
+        "false_positives": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": []
+      }
+    },
+    {
+      "threshold": 0.8,
+      "frame_level": {
+        "true_positives": 3454,
+        "false_positives": 92,
+        "missed": 125,
+        "precision": 0.9741,
+        "recall": 0.9651,
+        "f1": 0.9695,
+        "other_frames": 576,
+        "other_accepted": 90,
+        "other_acceptance_rate": 0.1562
+      },
+      "event_level": {
+        "true_positives": 22,
+        "false_positives": 0,
+        "missed": 1,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": [
+          {
+            "recording": "Unknown/5",
+            "truth": "ThumbsUp",
+            "events": []
+          }
+        ]
+      }
+    },
+    {
+      "threshold": 0.9,
+      "frame_level": {
+        "true_positives": 3415,
+        "false_positives": 45,
+        "missed": 164,
+        "precision": 0.987,
+        "recall": 0.9542,
+        "f1": 0.9703,
+        "other_frames": 576,
+        "other_accepted": 45,
+        "other_acceptance_rate": 0.0781
+      },
+      "event_level": {
+        "true_positives": 22,
+        "false_positives": 0,
+        "missed": 1,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": [
+          {
+            "recording": "Unknown/5",
+            "truth": "ThumbsUp",
+            "events": []
+          }
+        ]
+      }
+    },
+    {
+      "threshold": 0.95,
+      "frame_level": {
+        "true_positives": 3402,
+        "false_positives": 10,
+        "missed": 177,
+        "precision": 0.9971,
+        "recall": 0.9505,
+        "f1": 0.9733,
+        "other_frames": 576,
+        "other_accepted": 10,
+        "other_acceptance_rate": 0.0174
+      },
+      "event_level": {
+        "true_positives": 22,
+        "false_positives": 0,
+        "missed": 1,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": [
+          {
+            "recording": "Unknown/5",
+            "truth": "ThumbsUp",
+            "events": []
+          }
+        ]
+      }
+    },
+    {
+      "threshold": 0.99,
+      "frame_level": {
+        "true_positives": 3380,
+        "false_positives": 0,
+        "missed": 199,
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714,
+        "other_frames": 576,
+        "other_accepted": 0,
+        "other_acceptance_rate": 0.0
+      },
+      "event_level": {
+        "true_positives": 21,
+        "false_positives": 0,
+        "missed": 2,
+        "precision": 1.0,
+        "recall": 0.913,
+        "f1": 0.9545,
+        "recordings": 25,
+        "too_short": 14,
+        "other_seconds": 12.1,
+        "mistakes": [
+          {
+            "recording": "ThumbsDown/5",
+            "truth": "ThumbsDown",
+            "events": []
+          },
+          {
+            "recording": "Unknown/5",
+            "truth": "ThumbsUp",
+            "events": []
+          }
+        ]
+      }
+    }
+  ]
+}
