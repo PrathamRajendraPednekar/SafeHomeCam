@@ -111,7 +111,7 @@ Google MediaPipe, Apache License 2.0.</sub>
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph local["Python app, on your computer"]
         cam["Webcam"] --> hands["MediaPipe<br>hand landmarks"]
         hands --> crop["Square crop<br>with landmarks drawn"]
